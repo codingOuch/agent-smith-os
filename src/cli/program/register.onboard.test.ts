@@ -153,6 +153,16 @@ describe("registerOnboardCommand", () => {
     );
   });
 
+  it("forwards --edition", async () => {
+    await runCli(["onboard", "--edition", "employee"]);
+    expect(setupWizardCommandMock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        edition: "employee",
+      }),
+      runtime,
+    );
+  });
+
   it("reports errors via runtime on setup wizard command failures", async () => {
     setupWizardCommandMock.mockRejectedValueOnce(new Error("setup failed"));
 

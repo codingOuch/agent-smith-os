@@ -22,6 +22,7 @@ export function registerSetupCommand(program: Command) {
     )
     .option("--wizard", "Run interactive onboarding", false)
     .option("--non-interactive", "Run onboarding without prompts", false)
+    .option("--edition <edition>", "Onboard edition: personal|employee")
     .option("--mode <mode>", "Onboard mode: local|remote")
     .option("--remote-url <url>", "Remote Gateway WebSocket URL")
     .option("--remote-token <token>", "Remote Gateway token (optional)")
@@ -30,6 +31,7 @@ export function registerSetupCommand(program: Command) {
         const hasWizardFlags = hasExplicitOptions(command, [
           "wizard",
           "nonInteractive",
+          "edition",
           "mode",
           "remoteUrl",
           "remoteToken",
@@ -39,6 +41,7 @@ export function registerSetupCommand(program: Command) {
             {
               workspace: opts.workspace as string | undefined,
               nonInteractive: Boolean(opts.nonInteractive),
+              edition: opts.edition as "personal" | "employee" | undefined,
               mode: opts.mode as "local" | "remote" | undefined,
               remoteUrl: opts.remoteUrl as string | undefined,
               remoteToken: opts.remoteToken as string | undefined,

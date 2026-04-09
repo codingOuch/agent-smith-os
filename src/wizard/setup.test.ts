@@ -437,6 +437,59 @@ describe("runSetupWizard", () => {
     }
   });
 
+  it("prompts for the digital employee edition on interactive local setup", async () => {
+    writeConfigFile.mockClear();
+    const note: WizardPrompter["note"] = vi.fn(async () => {});
+    const select = vi.fn(async (opts: WizardSelectParams<unknown>) => {
+      if (opts.message === "Setup mode") {
+        return "quickstart";
+      }
+      if (opts.message === "OpenClaw edition") {
+        return "employee";
+      }
+      return "quickstart";
+    }) as unknown as WizardPrompter["select"];
+    const prompter = buildWizardPrompter({ note, select });
+    const runtime = createRuntime();
+
+    await runSetupWizard(
+      {
+        acceptRisk: true,
+        authChoice: "skip",
+        installDaemon: false,
+        skipProviders: true,
+        skipSkills: true,
+        skipSearch: true,
+        skipHealth: true,
+        skipUi: true,
+      },
+      runtime,
+      prompter,
+    );
+
+    expect(select).toHaveBeenCalledWith(
+      expect.objectContaining({
+        message: "OpenClaw edition",
+      }),
+    );
+    expect(writeConfigFile).toHaveBeenCalledWith(
+      expect.objectContaining({
+        session: expect.objectContaining({
+          dmScope: "per-channel-peer",
+        }),
+        tools: expect.objectContaining({
+          profile: "coding",
+        }),
+      }),
+    );
+    expect(
+      getWizardNoteCalls(note).some((call) => {
+        const body = call?.[0];
+        return call?.[1] === "Digital employee" && typeof body === "string";
+      }),
+    ).toBe(true);
+  });
+
   it("prompts for a model during explicit interactive Ollama setup", async () => {
     promptDefaultModel.mockClear();
     resolveProviderPluginChoice.mockReturnValue({

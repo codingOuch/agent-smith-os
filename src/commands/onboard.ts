@@ -61,6 +61,16 @@ export async function setupWizardCommand(
     return;
   }
 
+  if (
+    normalizedOpts.edition &&
+    normalizedOpts.edition !== "personal" &&
+    normalizedOpts.edition !== "employee"
+  ) {
+    runtime.error('Invalid --edition. Use "personal" or "employee".');
+    runtime.exit(1);
+    return;
+  }
+
   if (normalizedOpts.nonInteractive && normalizedOpts.acceptRisk !== true) {
     runtime.error(
       [

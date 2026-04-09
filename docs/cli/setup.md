@@ -9,6 +9,8 @@ title: "setup"
 # `openclaw setup`
 
 Initialize `~/.openclaw/openclaw.json` and the agent workspace.
+This command currently initializes Agent Smith while the CLI name remains
+`openclaw` during the migration.
 
 Related:
 
@@ -21,6 +23,7 @@ Related:
 openclaw setup
 openclaw setup --workspace ~/.openclaw/workspace
 openclaw setup --wizard
+openclaw setup --wizard --edition employee
 openclaw setup --non-interactive --mode remote --remote-url wss://gateway-host:18789 --remote-token <token>
 ```
 
@@ -29,6 +32,7 @@ openclaw setup --non-interactive --mode remote --remote-url wss://gateway-host:1
 - `--workspace <dir>`: agent workspace directory (stored as `agents.defaults.workspace`)
 - `--wizard`: run onboarding
 - `--non-interactive`: run onboarding without prompts
+- `--edition <personal|employee>`: onboarding edition for local setup
 - `--mode <local|remote>`: onboarding mode
 - `--remote-url <url>`: remote Gateway WebSocket URL
 - `--remote-token <token>`: remote Gateway token
@@ -42,4 +46,4 @@ openclaw setup --wizard
 Notes:
 
 - Plain `openclaw setup` initializes config + workspace without the full onboarding flow.
-- Onboarding auto-runs when any onboarding flags are present (`--wizard`, `--non-interactive`, `--mode`, `--remote-url`, `--remote-token`).
+- Onboarding auto-runs when any onboarding flags are present (`--wizard`, `--non-interactive`, `--edition`, `--mode`, `--remote-url`, `--remote-token`).

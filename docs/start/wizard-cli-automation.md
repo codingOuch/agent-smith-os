@@ -10,6 +10,10 @@ sidebarTitle: "CLI automation"
 # CLI Automation
 
 Use `--non-interactive` to automate `openclaw onboard`.
+For the trusted team/shared-inbox baseline, add `--edition employee`.
+
+This automation flow belongs to Agent Smith, while the CLI command remains
+`openclaw` during the migration.
 
 <Note>
 `--json` does not imply non-interactive mode. Use `--non-interactive` (and `--workspace`) for scripts.

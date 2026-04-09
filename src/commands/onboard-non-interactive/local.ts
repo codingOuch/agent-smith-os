@@ -106,7 +106,9 @@ export async function runNonInteractiveLocalSetup(params: {
     defaultWorkspaceDir: DEFAULT_WORKSPACE,
   });
 
-  let nextConfig: OpenClawConfig = applyLocalSetupWorkspaceConfig(baseConfig, workspaceDir);
+  let nextConfig: OpenClawConfig = applyLocalSetupWorkspaceConfig(baseConfig, workspaceDir, {
+    edition: opts.edition,
+  });
 
   const inferredAuthChoice = inferAuthChoiceFromFlags(opts, {
     config: nextConfig,

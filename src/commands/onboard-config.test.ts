@@ -3,12 +3,25 @@ import type { OpenClawConfig } from "../config/config.js";
 import {
   applyLocalSetupWorkspaceConfig,
   ONBOARDING_DEFAULT_DM_SCOPE,
+  ONBOARDING_DEFAULT_EDITION,
+  ONBOARDING_EDITION_DEFAULTS,
   ONBOARDING_DEFAULT_TOOLS_PROFILE,
 } from "./onboard-config.js";
 
 describe("applyLocalSetupWorkspaceConfig", () => {
+  it("defaults onboarding edition to personal", () => {
+    expect(ONBOARDING_DEFAULT_EDITION).toBe("personal");
+  });
+
   it("defaults local setup tool profile to coding", () => {
     expect(ONBOARDING_DEFAULT_TOOLS_PROFILE).toBe("coding");
+  });
+
+  it("keeps employee edition on the secure local defaults", () => {
+    expect(ONBOARDING_EDITION_DEFAULTS.employee).toEqual({
+      dmScope: ONBOARDING_DEFAULT_DM_SCOPE,
+      toolsProfile: ONBOARDING_DEFAULT_TOOLS_PROFILE,
+    });
   });
 
   it("sets secure dmScope default when unset", () => {
@@ -52,5 +65,15 @@ describe("applyLocalSetupWorkspaceConfig", () => {
     const result = applyLocalSetupWorkspaceConfig(baseConfig, "/tmp/workspace");
 
     expect(result.tools?.profile).toBe("full");
+  });
+
+  it("applies the employee edition defaults when requested", () => {
+    const baseConfig: OpenClawConfig = {};
+    const result = applyLocalSetupWorkspaceConfig(baseConfig, "/tmp/workspace", {
+      edition: "employee",
+    });
+
+    expect(result.session?.dmScope).toBe(ONBOARDING_DEFAULT_DM_SCOPE);
+    expect(result.tools?.profile).toBe(ONBOARDING_DEFAULT_TOOLS_PROFILE);
   });
 });

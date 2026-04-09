@@ -3,6 +3,7 @@ import type { SecretInputMode } from "../plugins/provider-auth-types.js";
 import type { GatewayDaemonRuntime } from "./daemon-runtime.js";
 
 export type OnboardMode = "local" | "remote";
+export type OnboardEdition = "personal" | "employee";
 /**
  * Auth choices are plugin-owned contract ids plus a few legacy aliases that
  * are normalized elsewhere (for example `oauth` -> `setup-token`).
@@ -33,6 +34,7 @@ type OnboardDynamicProviderOptions = {
 };
 
 export type OnboardOptions = OnboardDynamicProviderOptions & {
+  edition?: OnboardEdition;
   mode?: OnboardMode;
   /** "manual" is an alias for "advanced". */
   flow?: "quickstart" | "advanced" | "manual";

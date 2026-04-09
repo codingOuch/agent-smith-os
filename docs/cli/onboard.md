@@ -8,6 +8,8 @@ title: "onboard"
 # `openclaw onboard`
 
 Interactive onboarding for local or remote Gateway setup.
+This command currently sets up Agent Smith while the CLI name remains
+`openclaw` during the migration.
 
 ## Related guides
 
@@ -21,6 +23,7 @@ Interactive onboarding for local or remote Gateway setup.
 
 ```bash
 openclaw onboard
+openclaw onboard --edition employee --install-daemon
 openclaw onboard --flow quickstart
 openclaw onboard --flow manual
 openclaw onboard --mode remote --remote-url wss://gateway-host:18789
@@ -140,6 +143,8 @@ openclaw onboard --non-interactive \
 
 Flow notes:
 
+- `--edition employee` selects the digital employee baseline for local onboarding.
+- In fully interactive local runs, onboarding can prompt for `personal` vs `employee`.
 - `quickstart`: minimal prompts, auto-generates a gateway token.
 - `manual`: full prompts for port/bind/auth (alias of `advanced`).
 - When an auth choice implies a preferred provider, onboarding prefilters the

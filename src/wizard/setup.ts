@@ -1,6 +1,7 @@
 import { formatCliCommand } from "../cli/command-format.js";
 import type {
   GatewayAuthChoice,
+  OnboardEdition,
   OnboardMode,
   OnboardOptions,
   ResetScope,
@@ -194,6 +195,8 @@ export async function runSetupWizard(
     normalizedExplicitFlow === "quickstart" || normalizedExplicitFlow === "advanced"
       ? normalizedExplicitFlow
       : undefined;
+  const explicitEdition: OnboardEdition | undefined =
+    opts.edition === "personal" || opts.edition === "employee" ? opts.edition : undefined;
   let flow: WizardFlow =
     explicitFlow ??
     (await prompter.select({
@@ -457,6 +460,12 @@ export async function runSetupWizard(
         })) as OnboardMode));
 
   if (mode === "remote") {
+    if (explicitEdition === "employee") {
+      await prompter.note(
+        "Digital employee presets apply to local onboarding. Remote mode only stores the gateway connection for this machine.",
+        "Onboarding edition",
+      );
+    }
     const { promptRemoteGatewayConfig } = await import("../commands/onboard-remote.js");
     const { logConfigUpdated } = await import("../config/logging.js");
     let nextConfig = await promptRemoteGatewayConfig(baseConfig, prompter, {
@@ -467,6 +476,39 @@ export async function runSetupWizard(
     logConfigUpdated(runtime);
     await prompter.outro("Remote gateway configured.");
     return;
+  }
+
+  const edition: OnboardEdition =
+    explicitEdition ??
+    (explicitFlow === undefined
+      ? await prompter.select<OnboardEdition>({
+          message: "OpenClaw edition",
+          options: [
+            {
+              value: "personal",
+              label: "Personal assistant",
+              hint: "Single trusted operator boundary",
+            },
+            {
+              value: "employee",
+              label: "Digital employee",
+              hint: "Team/shared-inbox baseline with tighter defaults",
+            },
+          ],
+          initialValue: "personal",
+        })
+      : "personal");
+
+  if (edition === "employee") {
+    await prompter.note(
+      [
+        "Digital employee mode keeps the safer local defaults and frames this setup for trusted team/shared-inbox use.",
+        '- `session.dmScope` stays `per-channel-peer` when unset.',
+        '- `tools.profile` stays `coding` when unset.',
+        "- Separate gateways, credentials, and ideally separate OS users are still recommended for distinct trust boundaries.",
+      ].join("\n"),
+      "Digital employee",
+    );
   }
 
   const workspaceInput =
@@ -481,7 +523,9 @@ export async function runSetupWizard(
   const workspaceDir = resolveUserPath(workspaceInput.trim() || onboardHelpers.DEFAULT_WORKSPACE);
 
   const { applyLocalSetupWorkspaceConfig } = await import("../commands/onboard-config.js");
-  let nextConfig: OpenClawConfig = applyLocalSetupWorkspaceConfig(baseConfig, workspaceDir);
+  let nextConfig: OpenClawConfig = applyLocalSetupWorkspaceConfig(baseConfig, workspaceDir, {
+    edition,
+  });
 
   const { ensureAuthProfileStore } = await import("../agents/auth-profiles.runtime.js");
   const { promptAuthChoiceGrouped } = await import("../commands/auth-choice-prompt.js");

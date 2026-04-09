@@ -79,6 +79,18 @@ describe("registerSetupCommand", () => {
     expect(setupCommandMock).not.toHaveBeenCalled();
   });
 
+  it("routes --edition through the setup wizard path", async () => {
+    await runCli(["setup", "--edition", "employee"]);
+
+    expect(setupWizardCommandMock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        edition: "employee",
+      }),
+      runtime,
+    );
+    expect(setupCommandMock).not.toHaveBeenCalled();
+  });
+
   it("reports setup errors through runtime", async () => {
     setupCommandMock.mockRejectedValueOnce(new Error("setup failed"));
 

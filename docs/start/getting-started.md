@@ -8,9 +8,11 @@ title: "Getting Started"
 
 # Getting Started
 
-Install OpenClaw, run onboarding, and chat with your AI assistant — all in
-about 5 minutes. By the end you will have a running Gateway, configured auth,
-and a working chat session.
+Install Agent Smith, run onboarding, and chat with your AI assistant or digital
+employee baseline — all in about 5 minutes. By the end you will have a running
+Gateway, configured auth, and a working chat session.
+
+During the migration, the CLI command and package name still use `openclaw`.
 
 ## What you need
 
@@ -59,7 +61,14 @@ Need to install Node? See [Node setup](/install/node).
     The wizard walks you through choosing a model provider, setting an API key,
     and configuring the Gateway. It takes about 2 minutes.
 
+    For a trusted team/shared-inbox baseline, run:
+
+    ```bash
+    openclaw onboard --edition employee --install-daemon
+    ```
+
     See [Onboarding (CLI)](/start/wizard) for the full reference.
+    Multi-user planning guide: [Digital Employee Setup](/start/digital-employee).
 
   </Step>
   <Step title="Verify the Gateway is running">

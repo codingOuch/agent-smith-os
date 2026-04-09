@@ -9,8 +9,12 @@ sidebarTitle: "Onboarding Overview"
 
 # Onboarding Overview
 
-OpenClaw has two onboarding paths. Both configure auth, the Gateway, and
+Agent Smith has two onboarding paths. Both configure auth, the Gateway, and
 optional chat channels — they just differ in how you interact with the setup.
+For local CLI onboarding, you can also choose whether you are setting up a
+personal assistant or a digital employee baseline.
+
+During the migration, the CLI command and package name still use `openclaw`.
 
 ## Which path should I use?
 
@@ -29,13 +33,14 @@ you the most control.
 
 Regardless of which path you choose, onboarding sets up:
 
-1. **Model provider and auth** — API key, OAuth, or setup token for your chosen provider
-2. **Workspace** — directory for agent files, bootstrap templates, and memory
-3. **Gateway** — port, bind address, auth mode
-4. **Channels** (optional) — built-in and bundled chat channels such as
+1. **Edition/posture** — for local CLI onboarding, choose personal assistant or digital employee
+2. **Model provider and auth** — API key, OAuth, or setup token for your chosen provider
+3. **Workspace** — directory for agent files, bootstrap templates, and memory
+4. **Gateway** — port, bind address, auth mode
+5. **Channels** (optional) — built-in and bundled chat channels such as
    BlueBubbles, Discord, Feishu, Google Chat, Mattermost, Microsoft Teams,
    Telegram, WhatsApp, and more
-5. **Daemon** (optional) — background service so the Gateway starts automatically
+6. **Daemon** (optional) — background service so the Gateway starts automatically
 
 ## CLI onboarding
 
@@ -46,9 +51,11 @@ openclaw onboard
 ```
 
 Add `--install-daemon` to also install the background service in one step.
+For the trusted team/shared-inbox baseline, add `--edition employee`.
 
 Full reference: [Onboarding (CLI)](/start/wizard)
 CLI command docs: [`openclaw onboard`](/cli/onboard)
+Digital employee guide: [Digital Employee Setup](/start/digital-employee)
 
 ## macOS app onboarding
 

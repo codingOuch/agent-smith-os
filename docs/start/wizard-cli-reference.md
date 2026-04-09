@@ -10,12 +10,15 @@ sidebarTitle: "CLI reference"
 # CLI Setup Reference
 
 This page is the full reference for `openclaw onboard`.
+It documents the setup flow for Agent Smith while the CLI command remains
+`openclaw` during the migration.
 For the short guide, see [Onboarding (CLI)](/start/wizard).
 
 ## What the wizard does
 
 Local mode (default) walks you through:
 
+- Edition selection for local interactive runs (personal assistant or digital employee)
 - Model and auth setup (OpenAI Code subscription OAuth, Anthropic Claude CLI or API key, plus MiniMax, GLM, Ollama, Moonshot, StepFun, and AI Gateway options)
 - Workspace location and bootstrap files
 - Gateway settings (port, bind, auth, tailscale)
@@ -39,6 +42,13 @@ It does not install or modify anything on the remote host.
       - Config only
       - Config + credentials + sessions
       - Full reset (also removes workspace)
+  </Step>
+  <Step title="Edition">
+    - For local interactive runs without `--edition`, the wizard can ask whether you are setting up a **Personal assistant** or **Digital employee**.
+    - `--edition employee` selects the team/shared-inbox baseline directly.
+    - Today the digital employee edition keeps the safer local defaults in place when they are still unset:
+      - `session.dmScope: "per-channel-peer"`
+      - `tools.profile: "coding"`
   </Step>
   <Step title="Model and auth">
     - Full option matrix is in [Auth and model options](#auth-and-model-options).
@@ -263,6 +273,7 @@ Typical fields in `~/.openclaw/openclaw.json`:
 - `agents.defaults.workspace`
 - `agents.defaults.model` / `models.providers` (if Minimax chosen)
 - `tools.profile` (local onboarding defaults to `"coding"` when unset; existing explicit values are preserved)
+- Digital employee local edition: use `--edition employee` or the interactive edition picker
 - `gateway.*` (mode, bind, auth, tailscale)
 - `session.dmScope` (local onboarding defaults this to `per-channel-peer` when unset; existing explicit values are preserved)
 - `channels.telegram.botToken`, `channels.discord.token`, `channels.matrix.*`, `channels.signal.*`, `channels.imessage.*`
@@ -307,5 +318,6 @@ Signal setup behavior:
 ## Related docs
 
 - Onboarding hub: [Onboarding (CLI)](/start/wizard)
+- Digital employee guide: [Digital Employee Setup](/start/digital-employee)
 - Automation and scripts: [CLI Automation](/start/wizard-cli-automation)
 - Command reference: [`openclaw onboard`](/cli/onboard)

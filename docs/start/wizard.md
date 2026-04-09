@@ -9,10 +9,14 @@ sidebarTitle: "Onboarding: CLI"
 
 # Onboarding (CLI)
 
-CLI onboarding is the **recommended** way to set up OpenClaw on macOS,
+CLI onboarding is the **recommended** way to set up Agent Smith on macOS,
 Linux, or Windows (via WSL2; strongly recommended).
 It configures a local Gateway or a remote Gateway connection, plus channels, skills,
 and workspace defaults in one guided flow.
+For local interactive runs, it can also frame the setup as either a personal
+assistant or a digital employee baseline.
+
+During the migration, the CLI command and package name still use `openclaw`.
 
 ```bash
 openclaw onboard
@@ -61,6 +65,30 @@ Onboarding starts with **QuickStart** (defaults) vs **Advanced** (full control).
     - Exposes every step (mode, workspace, gateway, channels, daemon, skills).
   </Tab>
 </Tabs>
+
+## Personal assistant vs Digital employee
+
+For local interactive onboarding, OpenClaw can ask which edition you want:
+
+- **Personal assistant**: the classic single-operator posture
+- **Digital employee**: the team/shared-inbox posture with the safer local defaults called out up front
+
+Select the digital employee path directly with:
+
+```bash
+openclaw onboard --edition employee
+```
+
+Today, the digital employee edition keeps these local defaults when they are
+still unset:
+
+- `session.dmScope: "per-channel-peer"`
+- `tools.profile: "coding"`
+
+It is a safer baseline, not a full hostile multi-tenant boundary. For separate
+trust domains, use separate gateways, credentials, and ideally separate OS
+users or hosts. Details: [Digital Employee Setup](/start/digital-employee) and
+[Security](/gateway/security).
 
 ## What onboarding configures
 
@@ -123,5 +151,6 @@ For the deeper technical reference, including RPC details, see
 
 - CLI command reference: [`openclaw onboard`](/cli/onboard)
 - Onboarding overview: [Onboarding Overview](/start/onboarding-overview)
+- Digital employee guide: [Digital Employee Setup](/start/digital-employee)
 - macOS app onboarding: [Onboarding](/start/onboarding)
 - Agent first-run ritual: [Agent Bootstrapping](/start/bootstrapping)
