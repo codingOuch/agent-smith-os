@@ -2,8 +2,8 @@
 
 <p align="center">
     <picture>
-        <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/openclaw/openclaw/main/docs/assets/openclaw-logo-text-dark.svg">
-        <img src="https://raw.githubusercontent.com/openclaw/openclaw/main/docs/assets/openclaw-logo-text.svg" alt="OpenClaw" width="500">
+        <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/codingOuch/agent-smith-os/main/docs/assets/openclaw-logo-text-dark.svg">
+        <img src="https://raw.githubusercontent.com/codingOuch/agent-smith-os/main/docs/assets/openclaw-logo-text.svg" alt="Agent Smith" width="500">
     </picture>
 </p>
 
@@ -12,8 +12,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/openclaw/openclaw/actions/workflows/ci.yml?branch=main"><img src="https://img.shields.io/github/actions/workflow/status/openclaw/openclaw/ci.yml?branch=main&style=for-the-badge" alt="CI status"></a>
-  <a href="https://github.com/openclaw/openclaw/releases"><img src="https://img.shields.io/github/v/release/openclaw/openclaw?include_prereleases&style=for-the-badge" alt="GitHub release"></a>
+  <a href="https://github.com/codingOuch/agent-smith-os/actions/workflows/ci.yml?branch=main"><img src="https://img.shields.io/github/actions/workflow/status/codingOuch/agent-smith-os/ci.yml?branch=main&style=for-the-badge" alt="CI status"></a>
+  <a href="https://github.com/codingOuch/agent-smith-os/releases"><img src="https://img.shields.io/github/v/release/codingOuch/agent-smith-os?include_prereleases&style=for-the-badge" alt="GitHub release"></a>
   <a href="https://discord.gg/clawd"><img src="https://img.shields.io/discord/1456350064065904867?label=Discord&logo=discord&logoColor=white&color=5865F2&style=for-the-badge" alt="Discord"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge" alt="MIT License"></a>
 </p>
@@ -28,7 +28,7 @@ During the migration, the CLI and package identifiers still use `openclaw`.
 If you want a personal, single-user assistant that feels local, fast, and always-on, this is it.
 If you want a team/shared-inbox baseline, use the digital employee onboarding path and keep trust boundaries explicit.
 
-[Website](https://openclaw.ai) · [Docs](https://docs.openclaw.ai) · [Vision](VISION.md) · [DeepWiki](https://deepwiki.com/openclaw/openclaw) · [Getting Started](https://docs.openclaw.ai/start/getting-started) · [Digital Employee](https://docs.openclaw.ai/start/digital-employee) · [Updating](https://docs.openclaw.ai/install/updating) · [Showcase](https://docs.openclaw.ai/start/showcase) · [FAQ](https://docs.openclaw.ai/help/faq) · [Onboarding](https://docs.openclaw.ai/start/wizard) · [Nix](https://github.com/openclaw/nix-openclaw) · [Docker](https://docs.openclaw.ai/install/docker) · [Discord](https://discord.gg/clawd)
+[Website](https://openclaw.ai) · [Docs](https://docs.openclaw.ai) · [Vision](VISION.md) · [DeepWiki](https://deepwiki.com/codingOuch/agent-smith-os) · [Getting Started](https://docs.openclaw.ai/start/getting-started) · [Digital Employee](https://docs.openclaw.ai/start/digital-employee) · [Updating](https://docs.openclaw.ai/install/updating) · [Showcase](https://docs.openclaw.ai/start/showcase) · [FAQ](https://docs.openclaw.ai/help/faq) · [Onboarding](https://docs.openclaw.ai/start/wizard) · [Nix](https://github.com/openclaw/nix-openclaw) · [Docker](https://docs.openclaw.ai/install/docker) · [Discord](https://discord.gg/clawd)
 
 Preferred setup: run `openclaw onboard` in your terminal.
 OpenClaw Onboard guides you step by step through setting up the gateway, workspace, channels, and skills. It is the recommended CLI setup path and works on **macOS, Linux, and Windows (via WSL2; strongly recommended)**.
@@ -43,48 +43,48 @@ New install? Start here: [Getting started](https://docs.openclaw.ai/start/gettin
     <td align="center" width="16.66%">
       <a href="https://openai.com/">
         <picture>
-          <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/openclaw/openclaw/main/docs/assets/sponsors/openai-light.svg">
-          <img src="https://raw.githubusercontent.com/openclaw/openclaw/main/docs/assets/sponsors/openai.svg" alt="OpenAI" height="28">
+          <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/codingOuch/agent-smith-os/main/docs/assets/sponsors/openai-light.svg">
+          <img src="https://raw.githubusercontent.com/codingOuch/agent-smith-os/main/docs/assets/sponsors/openai.svg" alt="OpenAI" height="28">
         </picture>
       </a>
     </td>
     <td align="center" width="16.66%">
       <a href="https://github.com/">
         <picture>
-          <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/openclaw/openclaw/main/docs/assets/sponsors/github-light.svg">
-          <img src="https://raw.githubusercontent.com/openclaw/openclaw/main/docs/assets/sponsors/github.svg" alt="GitHub" height="28">
+          <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/codingOuch/agent-smith-os/main/docs/assets/sponsors/github-light.svg">
+          <img src="https://raw.githubusercontent.com/codingOuch/agent-smith-os/main/docs/assets/sponsors/github.svg" alt="GitHub" height="28">
         </picture>
       </a>
     </td>
     <td align="center" width="16.66%">
       <a href="https://www.nvidia.com/">
         <picture>
-          <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/openclaw/openclaw/main/docs/assets/sponsors/nvidia.svg">
-          <img src="https://raw.githubusercontent.com/openclaw/openclaw/main/docs/assets/sponsors/nvidia-dark.svg" alt="NVIDIA" height="28">
+          <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/codingOuch/agent-smith-os/main/docs/assets/sponsors/nvidia.svg">
+          <img src="https://raw.githubusercontent.com/codingOuch/agent-smith-os/main/docs/assets/sponsors/nvidia-dark.svg" alt="NVIDIA" height="28">
         </picture>
       </a>
     </td>
     <td align="center" width="16.66%">
       <a href="https://vercel.com/">
         <picture>
-          <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/openclaw/openclaw/main/docs/assets/sponsors/vercel-light.svg">
-          <img src="https://raw.githubusercontent.com/openclaw/openclaw/main/docs/assets/sponsors/vercel.svg" alt="Vercel" height="24">
+          <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/codingOuch/agent-smith-os/main/docs/assets/sponsors/vercel-light.svg">
+          <img src="https://raw.githubusercontent.com/codingOuch/agent-smith-os/main/docs/assets/sponsors/vercel.svg" alt="Vercel" height="24">
         </picture>
       </a>
     </td>
     <td align="center" width="16.66%">
       <a href="https://blacksmith.sh/">
         <picture>
-          <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/openclaw/openclaw/main/docs/assets/sponsors/blacksmith-light.svg">
-          <img src="https://raw.githubusercontent.com/openclaw/openclaw/main/docs/assets/sponsors/blacksmith.svg" alt="Blacksmith" height="28">
+          <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/codingOuch/agent-smith-os/main/docs/assets/sponsors/blacksmith-light.svg">
+          <img src="https://raw.githubusercontent.com/codingOuch/agent-smith-os/main/docs/assets/sponsors/blacksmith.svg" alt="Blacksmith" height="28">
         </picture>
       </a>
     </td>
     <td align="center" width="16.66%">
       <a href="https://www.convex.dev/">
         <picture>
-          <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/openclaw/openclaw/main/docs/assets/sponsors/convex-light.svg">
-          <img src="https://raw.githubusercontent.com/openclaw/openclaw/main/docs/assets/sponsors/convex.svg" alt="Convex" height="24">
+          <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/codingOuch/agent-smith-os/main/docs/assets/sponsors/convex-light.svg">
+          <img src="https://raw.githubusercontent.com/codingOuch/agent-smith-os/main/docs/assets/sponsors/convex.svg" alt="Convex" height="24">
         </picture>
       </a>
     </td>
@@ -149,7 +149,7 @@ Details: [Development channels](https://docs.openclaw.ai/install/development-cha
 Prefer `pnpm` for builds from source. Bun is optional for running TypeScript directly.
 
 ```bash
-git clone https://github.com/openclaw/openclaw.git
+git clone https://github.com/codingOuch/agent-smith-os.git
 cd openclaw
 
 pnpm install
@@ -191,7 +191,7 @@ Run `openclaw doctor` to surface risky/misconfigured DM policies.
 
 ## Star History
 
-[![Star History Chart](https://api.star-history.com/svg?repos=openclaw/openclaw&type=date&legend=top-left)](https://www.star-history.com/#openclaw/openclaw&type=date&legend=top-left)
+[![Star History Chart](https://api.star-history.com/svg?repos=codingOuch/agent-smith-os&type=date&legend=top-left)](https://www.star-history.com/#codingOuch/agent-smith-os&type=date&legend=top-left)
 
 ## Everything we built so far
 

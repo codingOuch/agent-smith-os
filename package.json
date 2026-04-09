@@ -3,15 +3,15 @@
   "version": "2026.4.10",
   "description": "Digital employee operating system with multi-channel, multi-agent workflows",
   "keywords": [],
-  "homepage": "https://github.com/openclaw/openclaw#readme",
+  "homepage": "https://github.com/codingOuch/agent-smith-os#readme",
   "bugs": {
-    "url": "https://github.com/openclaw/openclaw/issues"
+    "url": "https://github.com/codingOuch/agent-smith-os/issues"
   },
   "license": "MIT",
   "author": "",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/openclaw/openclaw.git"
+    "url": "git+https://github.com/codingOuch/agent-smith-os.git"
   },
   "bin": {
     "openclaw": "openclaw.mjs"
